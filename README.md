@@ -19,7 +19,7 @@ Every team asks "which model should we use?" Consoles and leaderboards show one 
 - **Verdict card**: "Ship: <model>" with one line on correctness, true cost and latency.
 - Rule-based stamps: SPEED DEMON, FIRST PAST THE FLAG, CHEAPEST FINISHER, BIG SPENDER, CLEAN JSON / LOST THE JSON, THROTTLED, NO GARAGE PASS, DNF.
 - **Replay mode** plays a race from `src/fixtures/replays/*.json`, so the demo runs with no AWS. The bundled sample is **synthetic** (authored timings, sample judge scores and a sample pit stop); after a live race, click **Save replay** and drop the file in that folder.
-- `/api/whoami`: STS GetCallerIdentity health check (account id masked).
+- `/api/whoami`: STS GetCallerIdentity health check (no account id returned).
 - **Workload tab (Tier 1 scaffold)**: runs a 5-email chargeback suite through the same route and averages TTFT, latency, cost and JSON pass rate.
 
 ## Lineup (us-east-1)
@@ -50,7 +50,7 @@ Prices: AWS Price List bulk files, us-east-1 Standard on-demand, retrieved 2026-
 - `POST /api/race`: parallel ConverseStream per lane, streamed as SSE
 - `POST /api/judge`: blind, shuffled 0-10 correctness scoring with Nova 2 Lite
 - `POST /api/repair`: one schema-repair retry for invalid JSON
-- `GET /api/whoami`: STS identity check (account id masked)
+- `GET /api/whoami`: STS identity check (no account id returned)
 
 ## Architecture
 Browser → `POST /api/race` (Next.js 16 route handler, Node.js) → Bedrock Runtime `ConverseStream` ×4 → SSE back to the browser. Credentials: Vercel OIDC role when `AWS_ROLE_ARN` is set, otherwise the AWS SDK default chain (`AWS_PROFILE`). One SDK attempt per lane so retries can't hide inside latency. No database, no stored keys. It runs on **your own AWS account**.
