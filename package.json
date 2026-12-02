@@ -1,0 +1,37 @@
+{
+  "name": "model-grand-prix",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1183.0",
+    "@aws-sdk/client-sts": "^3.1183.0",
+    "@aws-sdk/credential-providers": "^3.1183.0",
+    "@vercel/oidc-aws-credentials-provider": "^3.3.22",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.85.0",
+    "motion": "^14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@smithy/types": "^4.20.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
