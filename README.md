@@ -2,6 +2,8 @@
 
 Race four Amazon Bedrock models on a night street circuit and pick the one you ship, based on real latency, tokens and cost.
 
+**Live demo:** https://model-grand-prix.vercel.app (live races need the demo access code; Replay works without it)
+
 ![Replay mode](docs/replay.png)
 
 ## The problem
@@ -88,7 +90,7 @@ npm run dev                  # http://localhost:3000
 }
 ```
 
-### Vercel (not deployed yet)
+### Vercel (deployed: https://model-grand-prix.vercel.app)
 Recommended: Vercel OIDC → IAM role (no keys). Create an IAM OIDC provider `https://oidc.vercel.com/<team_slug>` with audience `https://vercel.com/<team_slug>`, a role trusting `sts:AssumeRoleWithWebIdentity` with `sub` like `owner:<team_slug>:project:model-grand-prix:environment:production`, attach the policy above, then set `AWS_ROLE_ARN`, `AWS_REGION=us-east-1`, and optionally `DEMO_ACCESS_CODE` in project settings. Fallback: the least-privilege IAM user's keys as Vercel *Sensitive* env vars (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`), deleted after the event. Hit `/api/whoami` to verify.
 
 ## Cost
