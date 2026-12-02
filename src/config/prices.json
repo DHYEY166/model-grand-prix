@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "region": "us-east-1",
+  "tier": "Standard on-demand",
+  "source": "AWS Price List bulk files: AmazonBedrockFoundationModels (published 2026-12-01 08:41 PST) and AmazonBedrock (published 2026-12-01 09:54 PST), https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
+  "retrieved_at": "2026-12-01",
+  "note": "us. geographic profiles are priced at the Standard row here (the higher one). Check Cost Explorer after ~20 calls and update if you are billed the Global rate.",
+  "models": {
+    "us.anthropic.claude-sonnet-5-5": { "input": 2.2, "output": 11.0 },
+    "us.anthropic.claude-haiku-5-5": { "input": 0.11, "output": 0.55 },
+    "us.amazon.nova-2-lite-v1:0": { "input": 0.33, "output": 2.75 },
+    "openai.gpt-oss-120b-1:0": { "input": 0.15, "output": 0.6 },
+    "mistral.mistral-large-3-675b-instruct": { "input": 0.5, "output": 1.5 },
+    "us.meta.llama4-maverick-17b-instruct-v1:0": { "input": 0.24, "output": 0.97 }
+  }
+}

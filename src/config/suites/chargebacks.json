@@ -1,0 +1,13 @@
+{
+  "id": "chargebacks",
+  "label": "Chargeback inbox (5 emails)",
+  "type": "extraction",
+  "instruction": "Extract as JSON: cardholder_name, merchant, amount, currency, dispute_reason (not_received | defective | unauthorized | duplicate | cancelled_subscription | other), customer_wants (refund | replacement | unclear).",
+  "items": [
+    "I never authorized a $49.99 charge from StreamVault on Oct 28. I don't even have an account there. - Dana K.",
+    "Ordered a blender from KitchenLoop for 129 USD, it arrived with a cracked jar. I want a replacement not a refund. Thanks, Omar",
+    "Hi I cancelled my FitPulse membership in September but got billed $34.00 again on Nov 1. Please refund. - Lina Ortiz",
+    "Got charged twice for the same $12.40 lunch at Saffron Bowl on 11/14. One of them needs to go. -- Theo",
+    "my package from Brightwire (headphones, $89) says delivered but i never got it, can you help?? - J. Park"
+  ]
+}

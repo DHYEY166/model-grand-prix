@@ -1,0 +1,37 @@
+[
+  {
+    "id": "chargeback",
+    "label": "Chargeback email",
+    "emoji": "💳",
+    "type": "extraction",
+    "prompt": "Extract these fields from the email below as JSON: cardholder_name, merchant, amount, currency, transaction_date (YYYY-MM-DD), dispute_reason (one of: not_received, defective, unauthorized, duplicate, cancelled_subscription, other), evidence_mentioned (array of strings), customer_wants (refund | replacement | unclear), urgency (low | medium | high).\n\n---\nSubject: RE: RE: still no refund?? order #A-77213\n\nhi, this is Priya Raman again. i was charged $184.50 by NorthPeak Outfitters on the 3rd of november for a camping stove that NEVER showed up. tracking says delivered but it wasn't, my neighbor didn't get it either. i emailed them twice (screenshots attached) and they keep saying \"allow 5-7 days\". its been 4 weeks. honestly at this point i just want my money back, not another stove. my bank said they can open a dispute but i'd rather you fix it. also i think they charged me twice?? i see two pending lines but one disappeared. please help, im travelling next week."
+  },
+  {
+    "id": "fnol",
+    "label": "Auto claim intake",
+    "emoji": "🚗",
+    "type": "extraction",
+    "prompt": "Turn this first notice of loss into JSON with: policyholder, incident_date, location, vehicles_involved (number), injuries (true/false/null), police_report (true/false/null), damage_summary, photos_provided (true/false), next_action (one of: assign_adjuster, request_info, fast_track_payment).\n\n---\nHey so yesterday around 6pm in the Trader Joe's lot on Fremont I backed into a pole, no other cars. Rear bumper cracked and the tailgate won't latch. Nobody hurt, didn't call police since it was just me and a pole lol. I have 3 photos. Name's Marcus Lee, policy ends in 4471."
+  },
+  {
+    "id": "pitstop",
+    "label": "Pit strategy math",
+    "emoji": "🧮",
+    "type": "reasoning",
+    "prompt": "Car A runs a one-stop race: 50 laps at 92.4 s per lap plus one 22 s pit stop. Car B runs a two-stop race: it is 1.1 s per lap faster on fresher tyres but makes two 22 s pit stops. Which car finishes first, and by how many seconds? Then say at what per-lap advantage the two strategies would tie."
+  },
+  {
+    "id": "deadline",
+    "label": "Dispute deadline fn",
+    "emoji": "🐍",
+    "type": "code",
+    "prompt": "Write a Python function respond_by(received: date, window_days: int, holidays: set[date]) -> date that returns the last business day a merchant can respond to a chargeback. Count calendar days from the received date, then if the result lands on a weekend or holiday move it earlier to the previous business day."
+  },
+  {
+    "id": "radio",
+    "label": "Team radio roast",
+    "emoji": "📻",
+    "type": "creative",
+    "prompt": "Write a four-line team radio exchange between a race engineer and a very expensive AI model that just realized it spent premium tokens answering a question a regex could solve."
+  }
+]
