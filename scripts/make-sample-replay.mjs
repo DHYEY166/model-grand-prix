@@ -50,6 +50,19 @@ events.sort((a, b) => a.ms - b.ms);
 events.push({ t: "race_end", ms: Math.max(...lanes.map((l) => l.total)) + 5 });
 
 const file = { version: 1, label: "Sample race · chargeback email (synthetic)", synthetic: true, recordedAt: "2026-12-01",
-  prompt: preset.prompt, queryType: "extraction", events };
+  prompt: preset.prompt, queryType: "extraction", events,
+  post: {
+    sample: true,
+    repairs: { mistral: { ms: 2310, usage: { inputTokens: 612, outputTokens: 188, totalTokens: 800 }, cost: (612 * 0.5 + 188 * 1.5) / 1e6, text: JSON.stringify({ ...base, urgency: "medium" }), valid: true } },
+    judge: {
+      usage: { inputTokens: 1750, outputTokens: 190, totalTokens: 1940 }, cost: (1750 * 0.33 + 190 * 2.75) / 1e6,
+      scores: {
+        nova: { correctness: 8, reason: "All fields right; urgency high is sensible." },
+        gptoss: { correctness: 10, reason: "Also caught the possible duplicate charge." },
+        maverick: { correctness: 8, reason: "Correct core fields, missed duplicate charge." },
+        mistral: { correctness: 6, reason: "Urgency downgraded to medium despite travel deadline." },
+      },
+    },
+  } };
 writeFileSync(new URL("../src/fixtures/replays/sample-chargeback.json", import.meta.url), JSON.stringify(file, null, 1) + "\n");
 console.log(`wrote ${events.length} events`);

@@ -5,6 +5,7 @@ import { PERSONAS } from "@/config/personas";
 import { formatMs, formatUsd } from "@/lib/cost";
 import type { LaneState } from "@/lib/race-state";
 import type { Stamp as StampT } from "@/lib/stamps";
+import type { JudgeScore, Repair } from "@/lib/post-race";
 import { Stamp } from "./Stamp";
 
 function Metric({ label, value, title, strong }: { label: string; value: string; title?: string; strong?: boolean }) {
@@ -16,7 +17,23 @@ function Metric({ label, value, title, strong }: { label: string; value: string;
   );
 }
 
-export function LaneCard({ lane, stamps, checksJson }: { lane: LaneState; stamps: StampT[]; checksJson: boolean }) {
+export function LaneCard({
+  lane,
+  stamps,
+  checksJson,
+  repair,
+  score,
+  judging,
+}: {
+  lane: LaneState;
+  stamps: StampT[];
+  checksJson: boolean;
+  repair?: Repair;
+  score?: JudgeScore;
+  judging?: boolean;
+}) {
+  const repairCost = repair?.cost ?? 0;
+  const trueCostShown = lane.stickerCost == null ? null : lane.stickerCost + repairCost;
   const p = PERSONAS[lane.lane];
   const textRef = useRef<HTMLPreElement>(null);
   useEffect(() => {
@@ -47,6 +64,11 @@ export function LaneCard({ lane, stamps, checksJson }: { lane: LaneState; stamps
           <p className="mt-0.5 text-[12px] italic text-gold/90">“{p.tagline}”</p>
         </div>
         <div className="flex max-w-[45%] flex-wrap justify-end gap-1">
+          {repair && (
+            <span title="Schema-repair retry: tokens, cost and time are added to true cost" className="inline-flex items-center rounded-[4px] border-2 border-[#FF9F43] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF9F43]">
+              PIT STOP{repair.sample ? " (sample)" : ""}
+            </span>
+          )}
           {stamps.map((s, i) => (
             <Stamp key={s.kind} stamp={s} delay={i * 0.12} />
           ))}
@@ -61,18 +83,26 @@ export function LaneCard({ lane, stamps, checksJson }: { lane: LaneState; stamps
         <Metric label="Sticker" value={formatUsd(lane.stickerCost)} title="Tokens × list price (prices.json)" />
         <Metric
           label="True cost"
-          value={formatUsd(lane.trueCost)}
+          value={formatUsd(trueCostShown)}
           strong
-          title="Sticker + retries + failed tool turns + guardrail blocks. Tier 0 has none yet, so it equals sticker."
+          title="Sticker + schema-repair retry (pit stop). Tool turns and guardrail blocks come later."
         />
         <Metric
           label="JSON"
-          value={!checksJson ? "n/a" : lane.json ? (lane.json.valid ? (lane.json.fenced ? "✓ fenced" : "✓ valid") : `✗ ${lane.json.reason}`) : "…"}
+          value={!checksJson ? "n/a" : repair?.valid ? "✓ after pit stop" : lane.json ? (lane.json.valid ? (lane.json.fenced ? "✓ fenced" : "✓ valid") : `✗ ${lane.json.reason}`) : "…"}
           title="Extraction lanes must return exactly one JSON object"
         />
         <Metric label="Stop" value={lane.stopReason ?? (lane.status === "error" ? "error" : "—")} />
+        <Metric
+          label="Correct"
+          value={score ? `${score.correctness}/10` : judging ? "judging…" : "—"}
+          strong={!!score}
+          title="Blind judge score (Nova 2 Lite), anonymized and shuffled"
+        />
+        <Metric label="Pit stop" value={repair ? (repair.status === "running" ? "repairing…" : repair.valid ? `+${formatMs(repair.ms)} ${formatUsd(repair.cost)}` : "failed") : "—"} title="Repair retry time and cost, already included in true cost" />
       </div>
 
+      {score && <p className="mx-4 mt-3 rounded-md bg-[#0b111e] px-3 py-2 text-[12px] text-ink/90"><b className="font-mono text-gold">Judge:</b> {score.reason}</p>}
       <pre
         ref={textRef}
         className="m-4 mt-3 h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-line bg-[#070a13] p-3 font-mono text-[11.5px] leading-relaxed text-ink/90"

@@ -802,5 +802,47 @@
    "t": "race_end",
    "ms": 3615
   }
- ]
+ ],
+ "post": {
+  "sample": true,
+  "repairs": {
+   "mistral": {
+    "ms": 2310,
+    "usage": {
+     "inputTokens": 612,
+     "outputTokens": 188,
+     "totalTokens": 800
+    },
+    "cost": 0.000588,
+    "text": "{\"cardholder_name\":\"Priya Raman\",\"merchant\":\"NorthPeak Outfitters\",\"amount\":184.5,\"currency\":\"USD\",\"transaction_date\":\"2026-11-03\",\"dispute_reason\":\"not_received\",\"evidence_mentioned\":[\"tracking shows delivered\",\"two emails to merchant\",\"screenshots\"],\"customer_wants\":\"refund\",\"urgency\":\"medium\"}",
+    "valid": true
+   }
+  },
+  "judge": {
+   "usage": {
+    "inputTokens": 1750,
+    "outputTokens": 190,
+    "totalTokens": 1940
+   },
+   "cost": 0.0011,
+   "scores": {
+    "nova": {
+     "correctness": 8,
+     "reason": "All fields right; urgency high is sensible."
+    },
+    "gptoss": {
+     "correctness": 10,
+     "reason": "Also caught the possible duplicate charge."
+    },
+    "maverick": {
+     "correctness": 8,
+     "reason": "Correct core fields, missed duplicate charge."
+    },
+    "mistral": {
+     "correctness": 6,
+     "reason": "Urgency downgraded to medium despite travel deadline."
+    }
+   }
+  }
+ }
 }

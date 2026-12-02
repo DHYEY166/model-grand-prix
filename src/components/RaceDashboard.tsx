@@ -11,6 +11,9 @@ import { formatMs, formatUsd } from "@/lib/cost";
 import type { ReplayFile } from "@/lib/race-events";
 import { computeStamps } from "@/lib/stamps";
 import { useRace } from "@/lib/use-race";
+import { usePostRace } from "@/lib/use-post-race";
+import { computeVerdict } from "@/lib/post-race";
+import { VerdictCard } from "./VerdictCard";
 import { LaneCard } from "./LaneCard";
 import { StartLights } from "./StartLights";
 import { TimingTower } from "./TimingTower";
@@ -34,6 +37,9 @@ export function RaceDashboard() {
   );
   const [needsCode, setNeedsCode] = useState(false);
   const { state: race, startLive, startReplay, reset } = useRace(queryType);
+  const post = usePostRace();
+  const { clear: clearPost, runSample, runLive } = post;
+  const [postFor, setPostFor] = useState<string | null>(null);
 
   // Health check decides the default source: live if AWS answers, replay otherwise.
   useEffect(() => {
@@ -57,8 +63,22 @@ export function RaceDashboard() {
   const checksJson = QUERY_TYPES[race.queryType].checksJson;
   const stamps = useMemo(() => computeStamps(race.lanes, checksJson), [race.lanes, checksJson]);
   const busy = race.phase === "lights" || race.phase === "racing";
+  const verdict = useMemo(() => computeVerdict(race.lanes, post.repairs, post.judge), [race.lanes, post.repairs, post.judge]);
+
+  // When a race finishes: run repairs + judge (live) or show sample results (replay).
+  useEffect(() => {
+    if (race.phase !== "finished" || !race.raceId || postFor === race.raceId) return;
+    const t = window.setTimeout(() => {
+      setPostFor(race.raceId);
+      if (race.raceId === "sample-chargeback" && REPLAY.post) runSample(REPLAY.post);
+      else void runLive(race, prompt, accessCode || undefined);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [race, postFor, prompt, accessCode, runSample, runLive]);
 
   async function go() {
+    clearPost();
+    setPostFor(null);
     if (source === "replay") {
       setQueryType(REPLAY.queryType);
       setPrompt(REPLAY.prompt);
@@ -243,6 +263,8 @@ export function RaceDashboard() {
                 <button
                   onClick={() => {
                     setSource("replay");
+                    clearPost();
+                    setPostFor(null);
                     startReplay(REPLAY, 1);
                   }}
                   className="rounded-lg border border-[#FF5A5A]/50 px-3 py-1 text-[12px] hover:bg-[#FF5A5A]/20"
@@ -266,10 +288,12 @@ export function RaceDashboard() {
             </div>
           </section>
 
+          <VerdictCard verdict={verdict} judge={post.judge} />
+
           {/* lanes */}
           <section className="mt-4 grid gap-4 md:grid-cols-2">
             {race.lanes.map((l) => (
-              <LaneCard key={l.lane} lane={l} stamps={stamps[l.lane] ?? []} checksJson={checksJson} />
+              <LaneCard key={l.lane} lane={l} stamps={stamps[l.lane] ?? []} checksJson={checksJson} repair={post.repairs[l.lane]} score={post.judge.scores[l.lane]} judging={post.judge.status === "running"} />
             ))}
           </section>
         </>
@@ -279,7 +303,7 @@ export function RaceDashboard() {
         <p>
           Prices per 1M tokens, {PRICE_SOURCE.retrievedAt}: {PRICE_SOURCE.source.split(",")[0]}. {PRICE_SOURCE.note}
         </p>
-        <p>True cost = sticker + schema-repair retries + failed tool turns + guardrail blocks. In this build there are no retries yet, so it equals sticker.</p>
+        <p>True cost = sticker + schema-repair retries + failed tool turns + guardrail blocks. Schema-repair pit stops are included; tool turns and guardrail blocks are not built yet.</p>
         <p>Runs on your own AWS account. Generic night street-circuit styling, not affiliated with any racing series, team or event. No company logos.</p>
       </footer>
     </div>

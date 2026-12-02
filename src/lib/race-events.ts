@@ -1,5 +1,6 @@
 import type { LaneId } from "@/config/models.config";
 import type { QueryType } from "@/config/query-types";
+import type { PostFixture } from "./post-race";
 
 /**
  * One race = one POST /api/race = one SSE stream of lane-tagged events.
@@ -52,4 +53,6 @@ export interface ReplayFile {
   prompt: string;
   queryType: QueryType;
   events: RaceEvent[];
+  /** Sample repair + judge results shown after the race (replay only). */
+  post?: PostFixture;
 }
