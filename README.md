@@ -4,9 +4,9 @@ Race four Amazon Bedrock models on a night street circuit and pick the one you s
 
 **Live demo:** https://model-grand-prix.vercel.app (live races need the demo access code; Replay works without it)
 
-[![Watch the demo](docs/demo-poster.png)](docs/demo.mp4)
+[![Watch the demo](docs/demo-poster.png)](https://raw.githubusercontent.com/DHYEY166/model-grand-prix/main/docs/demo.mp4)
 
-Demo video (live Amazon Bedrock run on the chargeback preset, then a look at the Workload tab and Replay mode): [docs/demo.mp4](docs/demo.mp4)
+Demo video (live Amazon Bedrock run on the chargeback preset, then a look at the Workload tab and Replay mode): [docs/demo.mp4](https://raw.githubusercontent.com/DHYEY166/model-grand-prix/main/docs/demo.mp4)
 
 ![Replay mode](docs/replay.png)
 
