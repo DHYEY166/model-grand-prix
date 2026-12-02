@@ -1,0 +1,806 @@
+{
+ "version": 1,
+ "label": "Sample race · chargeback email (synthetic)",
+ "synthetic": true,
+ "recordedAt": "2026-12-01",
+ "prompt": "Extract these fields from the email below as JSON: cardholder_name, merchant, amount, currency, transaction_date (YYYY-MM-DD), dispute_reason (one of: not_received, defective, unauthorized, duplicate, cancelled_subscription, other), evidence_mentioned (array of strings), customer_wants (refund | replacement | unclear), urgency (low | medium | high).\n\n---\nSubject: RE: RE: still no refund?? order #A-77213\n\nhi, this is Priya Raman again. i was charged $184.50 by NorthPeak Outfitters on the 3rd of november for a camping stove that NEVER showed up. tracking says delivered but it wasn't, my neighbor didn't get it either. i emailed them twice (screenshots attached) and they keep saying \"allow 5-7 days\". its been 4 weeks. honestly at this point i just want my money back, not another stove. my bank said they can open a dispute but i'd rather you fix it. also i think they charged me twice?? i see two pending lines but one disappeared. please help, im travelling next week.",
+ "queryType": "extraction",
+ "events": [
+  {
+   "t": "race_start",
+   "ms": 0,
+   "raceId": "sample-chargeback",
+   "queryType": "extraction",
+   "region": "us-east-1",
+   "lanes": [
+    {
+     "lane": "nova",
+     "modelId": "us.amazon.nova-2-lite-v1:0"
+    },
+    {
+     "lane": "gptoss",
+     "modelId": "openai.gpt-oss-120b-1:0"
+    },
+    {
+     "lane": "maverick",
+     "modelId": "us.meta.llama4-maverick-17b-instruct-v1:0"
+    },
+    {
+     "lane": "mistral",
+     "modelId": "mistral.mistral-large-3-675b-instruct"
+    }
+   ],
+   "maxTokens": 1200
+  },
+  {
+   "t": "lane_start",
+   "ms": 2,
+   "lane": "nova"
+  },
+  {
+   "t": "lane_start",
+   "ms": 3,
+   "lane": "gptoss"
+  },
+  {
+   "t": "lane_start",
+   "ms": 4,
+   "lane": "maverick"
+  },
+  {
+   "t": "lane_start",
+   "ms": 5,
+   "lane": "mistral"
+  },
+  {
+   "t": "reasoning",
+   "ms": 250,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "reasoning",
+   "ms": 370,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "first_token",
+   "ms": 430,
+   "lane": "maverick"
+  },
+  {
+   "t": "delta",
+   "ms": 430,
+   "lane": "maverick",
+   "text": "{\n  \"cardholde"
+  },
+  {
+   "t": "delta",
+   "ms": 486,
+   "lane": "maverick",
+   "text": "r_name\": \"Priy"
+  },
+  {
+   "t": "reasoning",
+   "ms": 490,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "delta",
+   "ms": 541,
+   "lane": "maverick",
+   "text": "a Raman\",\n  \"m"
+  },
+  {
+   "t": "delta",
+   "ms": 597,
+   "lane": "maverick",
+   "text": "erchant\": \"Nor"
+  },
+  {
+   "t": "first_token",
+   "ms": 610,
+   "lane": "nova"
+  },
+  {
+   "t": "delta",
+   "ms": 610,
+   "lane": "nova",
+   "text": "```json\n{\n  \"c"
+  },
+  {
+   "t": "reasoning",
+   "ms": 610,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "delta",
+   "ms": 652,
+   "lane": "maverick",
+   "text": "thPeak Outfitt"
+  },
+  {
+   "t": "delta",
+   "ms": 677,
+   "lane": "nova",
+   "text": "ardholder_name"
+  },
+  {
+   "t": "delta",
+   "ms": 708,
+   "lane": "maverick",
+   "text": "ers\",\n  \"amoun"
+  },
+  {
+   "t": "first_token",
+   "ms": 720,
+   "lane": "mistral"
+  },
+  {
+   "t": "delta",
+   "ms": 720,
+   "lane": "mistral",
+   "text": "Here is the ex"
+  },
+  {
+   "t": "reasoning",
+   "ms": 730,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "delta",
+   "ms": 743,
+   "lane": "nova",
+   "text": "\": \"Priya Rama"
+  },
+  {
+   "t": "delta",
+   "ms": 764,
+   "lane": "maverick",
+   "text": "t\": 184.5,\n  \""
+  },
+  {
+   "t": "delta",
+   "ms": 796,
+   "lane": "mistral",
+   "text": "tracted data:\n"
+  },
+  {
+   "t": "delta",
+   "ms": 810,
+   "lane": "nova",
+   "text": "n\",\n  \"merchan"
+  },
+  {
+   "t": "delta",
+   "ms": 819,
+   "lane": "maverick",
+   "text": "currency\": \"US"
+  },
+  {
+   "t": "reasoning",
+   "ms": 850,
+   "lane": "gptoss",
+   "chars": 317
+  },
+  {
+   "t": "delta",
+   "ms": 873,
+   "lane": "mistral",
+   "text": "{\n  \"cardholde"
+  },
+  {
+   "t": "delta",
+   "ms": 875,
+   "lane": "maverick",
+   "text": "D\",\n  \"transac"
+  },
+  {
+   "t": "delta",
+   "ms": 876,
+   "lane": "nova",
+   "text": "t\": \"NorthPeak"
+  },
+  {
+   "t": "delta",
+   "ms": 930,
+   "lane": "maverick",
+   "text": "tion_date\": \"2"
+  },
+  {
+   "t": "delta",
+   "ms": 943,
+   "lane": "nova",
+   "text": " Outfitters\",\n"
+  },
+  {
+   "t": "delta",
+   "ms": 949,
+   "lane": "mistral",
+   "text": "r_name\": \"Priy"
+  },
+  {
+   "t": "delta",
+   "ms": 986,
+   "lane": "maverick",
+   "text": "026-11-03\",\n  "
+  },
+  {
+   "t": "delta",
+   "ms": 1009,
+   "lane": "nova",
+   "text": "  \"amount\": 18"
+  },
+  {
+   "t": "first_token",
+   "ms": 1020,
+   "lane": "gptoss"
+  },
+  {
+   "t": "delta",
+   "ms": 1020,
+   "lane": "gptoss",
+   "text": "{\n  \"cardholde"
+  },
+  {
+   "t": "delta",
+   "ms": 1026,
+   "lane": "mistral",
+   "text": "a Raman\",\n  \"m"
+  },
+  {
+   "t": "delta",
+   "ms": 1042,
+   "lane": "maverick",
+   "text": "\"dispute_reaso"
+  },
+  {
+   "t": "delta",
+   "ms": 1076,
+   "lane": "nova",
+   "text": "4.5,\n  \"curren"
+  },
+  {
+   "t": "delta",
+   "ms": 1097,
+   "lane": "maverick",
+   "text": "n\": \"not_recei"
+  },
+  {
+   "t": "delta",
+   "ms": 1102,
+   "lane": "mistral",
+   "text": "erchant\": \"Nor"
+  },
+  {
+   "t": "delta",
+   "ms": 1108,
+   "lane": "gptoss",
+   "text": "r_name\": \"Priy"
+  },
+  {
+   "t": "delta",
+   "ms": 1142,
+   "lane": "nova",
+   "text": "cy\": \"USD\",\n  "
+  },
+  {
+   "t": "delta",
+   "ms": 1153,
+   "lane": "maverick",
+   "text": "ved\",\n  \"evide"
+  },
+  {
+   "t": "delta",
+   "ms": 1179,
+   "lane": "mistral",
+   "text": "thPeak Outfitt"
+  },
+  {
+   "t": "delta",
+   "ms": 1196,
+   "lane": "gptoss",
+   "text": "a Raman\",\n  \"m"
+  },
+  {
+   "t": "delta",
+   "ms": 1208,
+   "lane": "maverick",
+   "text": "nce_mentioned\""
+  },
+  {
+   "t": "delta",
+   "ms": 1209,
+   "lane": "nova",
+   "text": "\"transaction_d"
+  },
+  {
+   "t": "delta",
+   "ms": 1255,
+   "lane": "mistral",
+   "text": "ers\",\n  \"amoun"
+  },
+  {
+   "t": "delta",
+   "ms": 1264,
+   "lane": "maverick",
+   "text": ": [\n    \"track"
+  },
+  {
+   "t": "delta",
+   "ms": 1275,
+   "lane": "nova",
+   "text": "ate\": \"2026-11"
+  },
+  {
+   "t": "delta",
+   "ms": 1285,
+   "lane": "gptoss",
+   "text": "erchant\": \"Nor"
+  },
+  {
+   "t": "delta",
+   "ms": 1320,
+   "lane": "maverick",
+   "text": "ing shows deli"
+  },
+  {
+   "t": "delta",
+   "ms": 1331,
+   "lane": "mistral",
+   "text": "t\": 184.5,\n  \""
+  },
+  {
+   "t": "delta",
+   "ms": 1342,
+   "lane": "nova",
+   "text": "-03\",\n  \"dispu"
+  },
+  {
+   "t": "delta",
+   "ms": 1373,
+   "lane": "gptoss",
+   "text": "thPeak Outfitt"
+  },
+  {
+   "t": "delta",
+   "ms": 1375,
+   "lane": "maverick",
+   "text": "vered\",\n    \"t"
+  },
+  {
+   "t": "delta",
+   "ms": 1408,
+   "lane": "nova",
+   "text": "te_reason\": \"n"
+  },
+  {
+   "t": "delta",
+   "ms": 1408,
+   "lane": "mistral",
+   "text": "currency\": \"US"
+  },
+  {
+   "t": "delta",
+   "ms": 1431,
+   "lane": "maverick",
+   "text": "wo emails to m"
+  },
+  {
+   "t": "delta",
+   "ms": 1461,
+   "lane": "gptoss",
+   "text": "ers\",\n  \"amoun"
+  },
+  {
+   "t": "delta",
+   "ms": 1475,
+   "lane": "nova",
+   "text": "ot_received\",\n"
+  },
+  {
+   "t": "delta",
+   "ms": 1484,
+   "lane": "mistral",
+   "text": "D\",\n  \"transac"
+  },
+  {
+   "t": "delta",
+   "ms": 1486,
+   "lane": "maverick",
+   "text": "erchant\",\n    "
+  },
+  {
+   "t": "delta",
+   "ms": 1542,
+   "lane": "nova",
+   "text": "  \"evidence_me"
+  },
+  {
+   "t": "delta",
+   "ms": 1542,
+   "lane": "maverick",
+   "text": "\"screenshots\"\n"
+  },
+  {
+   "t": "delta",
+   "ms": 1549,
+   "lane": "gptoss",
+   "text": "t\": 184.5,\n  \""
+  },
+  {
+   "t": "delta",
+   "ms": 1561,
+   "lane": "mistral",
+   "text": "tion_date\": \"2"
+  },
+  {
+   "t": "delta",
+   "ms": 1598,
+   "lane": "maverick",
+   "text": "  ],\n  \"custom"
+  },
+  {
+   "t": "delta",
+   "ms": 1608,
+   "lane": "nova",
+   "text": "ntioned\": [\n  "
+  },
+  {
+   "t": "delta",
+   "ms": 1637,
+   "lane": "mistral",
+   "text": "026-11-03\",\n  "
+  },
+  {
+   "t": "delta",
+   "ms": 1638,
+   "lane": "gptoss",
+   "text": "currency\": \"US"
+  },
+  {
+   "t": "delta",
+   "ms": 1653,
+   "lane": "maverick",
+   "text": "er_wants\": \"re"
+  },
+  {
+   "t": "delta",
+   "ms": 1675,
+   "lane": "nova",
+   "text": "  \"tracking sh"
+  },
+  {
+   "t": "delta",
+   "ms": 1709,
+   "lane": "maverick",
+   "text": "fund\",\n  \"urge"
+  },
+  {
+   "t": "delta",
+   "ms": 1714,
+   "lane": "mistral",
+   "text": "\"dispute_reaso"
+  },
+  {
+   "t": "delta",
+   "ms": 1726,
+   "lane": "gptoss",
+   "text": "D\",\n  \"transac"
+  },
+  {
+   "t": "delta",
+   "ms": 1741,
+   "lane": "nova",
+   "text": "ows delivered\""
+  },
+  {
+   "t": "delta",
+   "ms": 1764,
+   "lane": "maverick",
+   "text": "ncy\": \"high\"\n}"
+  },
+  {
+   "t": "delta",
+   "ms": 1790,
+   "lane": "mistral",
+   "text": "n\": \"not_recei"
+  },
+  {
+   "t": "delta",
+   "ms": 1808,
+   "lane": "nova",
+   "text": ",\n    \"two ema"
+  },
+  {
+   "t": "delta",
+   "ms": 1814,
+   "lane": "gptoss",
+   "text": "tion_date\": \"2"
+  },
+  {
+   "t": "delta",
+   "ms": 1866,
+   "lane": "mistral",
+   "text": "ved\",\n  \"evide"
+  },
+  {
+   "t": "delta",
+   "ms": 1874,
+   "lane": "nova",
+   "text": "ils to merchan"
+  },
+  {
+   "t": "delta",
+   "ms": 1902,
+   "lane": "gptoss",
+   "text": "026-11-03\",\n  "
+  },
+  {
+   "t": "lane_done",
+   "ms": 1940,
+   "lane": "maverick",
+   "stopReason": "end_turn",
+   "usage": {
+    "inputTokens": 405,
+    "outputTokens": 176,
+    "totalTokens": 581
+   },
+   "bedrockLatencyMs": 1850
+  },
+  {
+   "t": "delta",
+   "ms": 1941,
+   "lane": "nova",
+   "text": "t\",\n    \"scree"
+  },
+  {
+   "t": "delta",
+   "ms": 1943,
+   "lane": "mistral",
+   "text": "nce_mentioned\""
+  },
+  {
+   "t": "delta",
+   "ms": 1990,
+   "lane": "gptoss",
+   "text": "\"dispute_reaso"
+  },
+  {
+   "t": "delta",
+   "ms": 2007,
+   "lane": "nova",
+   "text": "nshots\"\n  ],\n "
+  },
+  {
+   "t": "delta",
+   "ms": 2019,
+   "lane": "mistral",
+   "text": ": [\n    \"track"
+  },
+  {
+   "t": "delta",
+   "ms": 2074,
+   "lane": "nova",
+   "text": " \"customer_wan"
+  },
+  {
+   "t": "delta",
+   "ms": 2079,
+   "lane": "gptoss",
+   "text": "n\": \"not_recei"
+  },
+  {
+   "t": "delta",
+   "ms": 2096,
+   "lane": "mistral",
+   "text": "ing shows deli"
+  },
+  {
+   "t": "delta",
+   "ms": 2140,
+   "lane": "nova",
+   "text": "ts\": \"refund\","
+  },
+  {
+   "t": "delta",
+   "ms": 2167,
+   "lane": "gptoss",
+   "text": "ved\",\n  \"evide"
+  },
+  {
+   "t": "delta",
+   "ms": 2172,
+   "lane": "mistral",
+   "text": "vered\",\n    \"t"
+  },
+  {
+   "t": "delta",
+   "ms": 2207,
+   "lane": "nova",
+   "text": "\n  \"urgency\": "
+  },
+  {
+   "t": "delta",
+   "ms": 2249,
+   "lane": "mistral",
+   "text": "wo emails to m"
+  },
+  {
+   "t": "delta",
+   "ms": 2255,
+   "lane": "gptoss",
+   "text": "nce_mentioned\""
+  },
+  {
+   "t": "delta",
+   "ms": 2273,
+   "lane": "nova",
+   "text": "\"high\"\n}\n```"
+  },
+  {
+   "t": "delta",
+   "ms": 2325,
+   "lane": "mistral",
+   "text": "erchant\",\n    "
+  },
+  {
+   "t": "delta",
+   "ms": 2343,
+   "lane": "gptoss",
+   "text": ": [\n    \"track"
+  },
+  {
+   "t": "delta",
+   "ms": 2401,
+   "lane": "mistral",
+   "text": "\"screenshots\"\n"
+  },
+  {
+   "t": "delta",
+   "ms": 2431,
+   "lane": "gptoss",
+   "text": "ing shows deli"
+  },
+  {
+   "t": "lane_done",
+   "ms": 2460,
+   "lane": "nova",
+   "stopReason": "end_turn",
+   "usage": {
+    "inputTokens": 398,
+    "outputTokens": 181,
+    "totalTokens": 579
+   },
+   "bedrockLatencyMs": 2350
+  },
+  {
+   "t": "delta",
+   "ms": 2478,
+   "lane": "mistral",
+   "text": "  ],\n  \"custom"
+  },
+  {
+   "t": "delta",
+   "ms": 2520,
+   "lane": "gptoss",
+   "text": "vered\",\n    \"t"
+  },
+  {
+   "t": "delta",
+   "ms": 2554,
+   "lane": "mistral",
+   "text": "er_wants\": \"re"
+  },
+  {
+   "t": "delta",
+   "ms": 2608,
+   "lane": "gptoss",
+   "text": "wo emails to m"
+  },
+  {
+   "t": "delta",
+   "ms": 2631,
+   "lane": "mistral",
+   "text": "fund\",\n  \"urge"
+  },
+  {
+   "t": "delta",
+   "ms": 2696,
+   "lane": "gptoss",
+   "text": "erchant\",\n    "
+  },
+  {
+   "t": "delta",
+   "ms": 2707,
+   "lane": "mistral",
+   "text": "ncy\": \"medium\""
+  },
+  {
+   "t": "delta",
+   "ms": 2784,
+   "lane": "gptoss",
+   "text": "\"screenshots\","
+  },
+  {
+   "t": "delta",
+   "ms": 2784,
+   "lane": "mistral",
+   "text": "\n}"
+  },
+  {
+   "t": "delta",
+   "ms": 2873,
+   "lane": "gptoss",
+   "text": "\n    \"possible"
+  },
+  {
+   "t": "delta",
+   "ms": 2961,
+   "lane": "gptoss",
+   "text": " duplicate pen"
+  },
+  {
+   "t": "lane_done",
+   "ms": 2980,
+   "lane": "mistral",
+   "stopReason": "end_turn",
+   "usage": {
+    "inputTokens": 410,
+    "outputTokens": 205,
+    "totalTokens": 615
+   },
+   "bedrockLatencyMs": 2870
+  },
+  {
+   "t": "delta",
+   "ms": 3049,
+   "lane": "gptoss",
+   "text": "ding charge\"\n "
+  },
+  {
+   "t": "delta",
+   "ms": 3137,
+   "lane": "gptoss",
+   "text": " ],\n  \"custome"
+  },
+  {
+   "t": "delta",
+   "ms": 3225,
+   "lane": "gptoss",
+   "text": "r_wants\": \"ref"
+  },
+  {
+   "t": "delta",
+   "ms": 3314,
+   "lane": "gptoss",
+   "text": "und\",\n  \"urgen"
+  },
+  {
+   "t": "delta",
+   "ms": 3402,
+   "lane": "gptoss",
+   "text": "cy\": \"high\"\n}"
+  },
+  {
+   "t": "lane_done",
+   "ms": 3610,
+   "lane": "gptoss",
+   "stopReason": "end_turn",
+   "usage": {
+    "inputTokens": 431,
+    "outputTokens": 702,
+    "totalTokens": 1133
+   },
+   "bedrockLatencyMs": 3480
+  },
+  {
+   "t": "race_end",
+   "ms": 3615
+  }
+ ]
+}

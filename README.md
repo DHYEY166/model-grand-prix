@@ -1,0 +1,81 @@
+# Model Grand Prix
+
+Race four Amazon Bedrock models on a night street circuit and pick the one you ship, based on real latency, tokens and cost.
+
+![Replay mode](docs/replay.png)
+
+## The problem
+Every team asks "which model should we use?" Consoles and leaderboards show one answer on someone else's test. Model Grand Prix runs **your** prompt across several Bedrock models in parallel and shows time to first token, total latency, input/output tokens, sticker cost and **true cost** (sticker + retries + failed tool turns + guardrail blocks), plus JSON validity for extraction tasks.
+
+## What works today (Tier 0)
+- **Single race**: one `POST /api/race` fans out 4 parallel `ConverseStream` calls and streams lane-tagged events back as SSE. Cars move as tokens arrive; reasoning deltas (`reasoningContent`, e.g. gpt-oss) are counted separately from answer text.
+- Night-circuit SVG track, five-light start, timing tower, per-car persona cards (grounded in public model facts, no logos or official marks).
+- Query types: reasoning, extraction → JSON, code, creative. Presets include a chargeback email.
+- Rule-based stamps: SPEED DEMON, FIRST PAST THE FLAG, CHEAPEST FINISHER, BIG SPENDER, CLEAN JSON / LOST THE JSON, THROTTLED, NO GARAGE PASS, DNF.
+- **Replay mode** plays a race from `src/fixtures/replays/*.json`, so the demo runs with no AWS. The bundled sample is **synthetic** (authored timings); after a live race, click **Save replay** and drop the file in that folder.
+- `/api/whoami`: STS GetCallerIdentity health check (account id masked).
+- **Workload tab (Tier 1 scaffold)**: runs a 5-email chargeback suite through the same route and averages TTFT, latency, cost and JSON pass rate.
+
+## Lineup (us-east-1)
+| Car | Model ID | $ per 1M in / out |
+|---|---|---|
+| Nova 2 Lite (Home Team) | `us.amazon.nova-2-lite-v1:0` | 0.33 / 2.75 |
+| gpt-oss-120b (Open-Weights Privateer) | `openai.gpt-oss-120b-1:0` | 0.15 / 0.60 |
+| Llama 4 Maverick 17B (The Open Herd) | `us.meta.llama4-maverick-17b-instruct-v1:0` | 0.24 / 0.97 |
+| Mistral Large 3 (French Works Entry) | `mistral.mistral-large-3-675b-instruct` | 0.50 / 1.50 |
+| Claude Sonnet 5.5 / Haiku 5.5 | `us.anthropic.claude-*-5-5` | did not qualify on this account (AccessDenied) |
+
+Prices: AWS Price List bulk files, us-east-1 Standard on-demand, retrieved 2026-12-01 (`src/config/prices.json`). Lineup lives in `src/config/models.config.ts`. Judge/commentary (Tier 1) will use Nova 2 Lite.
+
+## Architecture
+Browser → `POST /api/race` (Next.js 16 route handler, Node.js) → Bedrock Runtime `ConverseStream` ×4 → SSE back to the browser. Credentials: Vercel OIDC role when `AWS_ROLE_ARN` is set, otherwise the AWS SDK default chain (`AWS_PROFILE`). One SDK attempt per lane so retries can't hide inside latency. No database, no stored keys. It runs on **your own AWS account**.
+
+## Setup
+1. **Don't use root.** Create a least-privilege IAM user (or IAM Identity Center user) for the CLI with Bedrock invoke permissions only, and never create root access keys.
+2. In the Bedrock console (us-east-1) make sure the lineup models are available to your account.
+3. Configure a profile: `aws configure --profile grandprix` (region `us-east-1`), or `aws sso login --profile <name>` for Identity Center.
+4. Check: `AWS_PROFILE=grandprix ./scripts/check-models.sh` and `AWS_PROFILE=grandprix ./scripts/smoke.sh` (one tiny Converse call per model).
+
+```bash
+git clone https://github.com/DHYEY166/model-grand-prix.git
+cd model-grand-prix
+npm install
+cp .env.example .env.local   # AWS_PROFILE=grandprix, AWS_REGION=us-east-1
+npm run dev                  # http://localhost:3000
+```
+
+### Least-privilege permission policy (replace `<ACCOUNT_ID>`)
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.amazon.nova-2-lite-v1:0",
+        "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:inference-profile/us.meta.llama4-maverick-17b-instruct-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/meta.llama4-maverick-17b-instruct-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/openai.gpt-oss-120b-1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/mistral.mistral-large-3-675b-instruct"
+      ]
+    }
+  ]
+}
+```
+
+### Vercel (not deployed yet)
+Recommended: Vercel OIDC → IAM role (no keys). Create an IAM OIDC provider `https://oidc.vercel.com/<team_slug>` with audience `https://vercel.com/<team_slug>`, a role trusting `sts:AssumeRoleWithWebIdentity` with `sub` like `owner:<team_slug>:project:model-grand-prix:environment:production`, attach the policy above, then set `AWS_ROLE_ARN`, `AWS_REGION=us-east-1`, and optionally `DEMO_ACCESS_CODE` in project settings. Fallback: the least-privilege IAM user's keys as Vercel *Sensitive* env vars (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`), deleted after the event. Hit `/api/whoami` to verify.
+
+## Cost
+A typical race is a fraction of a cent across the four cars (a few hundred input and output tokens each). Set an AWS Budget (e.g. $50 with alerts at $10/$25).
+
+## Roadmap
+- **Tier 1**: constraint knockouts (black flag), Nova 2 Lite blind judge + podium, verdict memo, cost-at-scale slider on true cost, schema-repair pit stops, CSV/Markdown export, router contrast strip.
+- **Tier 2**: Guardrails red flag (prompt-injection), team-radio quips, tool-use test, image/PDF inputs with DID NOT QUALIFY, CSV upload for workloads.
+
+Generic night street-circuit styling; not affiliated with any racing series, team or event.
+
+## Author
+Dhyey Desai
